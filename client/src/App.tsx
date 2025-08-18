@@ -1,4 +1,4 @@
-mport React, { useState } from 'react';
+import React, { useState } from 'react';
 
 const API_BASE = import.meta.env.VITE_API_BASE || '';
 
@@ -57,4 +57,4 @@ return (
     Using API: {API_BASE || '(VITE_API_BASE not set)'}
   </p>
 </div>
-
+)}
