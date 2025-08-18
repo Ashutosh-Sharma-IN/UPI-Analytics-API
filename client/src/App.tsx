@@ -14,7 +14,7 @@ const form = e.currentTarget;
 const data = new FormData(form);
 
 try {
-  const res = await fetch(`${API_BASE}/api/pdf/parse-production`, {
+ const res = await fetch(`${API_BASE}/api/pdf/parse-production`, {
     method: 'POST',
     body: data
   });
