@@ -9,19 +9,26 @@ async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
 e.preventDefault();
 setStatus('Uploading...');
 
-text
 const form = e.currentTarget;
 const data = new FormData(form);
 
 try {
-  const res = await fetch(`${API_BASE}/api/pdf/parse-production`, {
-    method: 'POST',
-    body: data
-  });
-  const text = await res.text();
-  setStatus(`HTTP ${res.status}\n${text}`);
+const res = await fetch(${API_BASE}/api/pdf/parse-production, {
+method: 'POST',
+body: data
+});
+
+text
+const bodyText = await res.text(); // make sure this variable exists
+
+if (!res.ok) {
+  setStatus(`HTTP ${res.status}\n${bodyText}`);
+  return;
+}
+
+setStatus(`HTTP ${res.status}\n${bodyText}`);
 } catch (err: any) {
-  setStatus(`Error: ${err?.message || String(err)}`);
+setStatus(Error: ${err?.message || String(err)});
 }
 }
 
