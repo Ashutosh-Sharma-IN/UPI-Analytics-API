@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 const API_BASE = import.meta.env.VITE_API_BASE || '';
 
 export default function App() {
-const [status, setStatus] = useState<string>('No request yet');
+const [status, setStatus] = useState('No request yet');
 
 async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
 e.preventDefault();
