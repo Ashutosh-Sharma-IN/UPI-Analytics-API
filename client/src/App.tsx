@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+mport React, { useState } from 'react';
 
 const API_BASE = import.meta.env.VITE_API_BASE || '';
 
@@ -9,17 +9,23 @@ async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
 e.preventDefault();
 setStatus('Uploading...');
 
-text
 const form = e.currentTarget;
 const data = new FormData(form);
 
 try {
- const res = await fetch(`${API_BASE}/api/pdf/parse-production`, {
+  const res = await fetch(`${API_BASE}/api/pdf/parse-production`, {
     method: 'POST',
     body: data
   });
-  const text = await res.text();
-  setStatus(`HTTP ${res.status}\n${text}`);
+
+  const bodyText = await res.text();
+
+  if (!res.ok) {
+    setStatus(`HTTP ${res.status}\n${bodyText}`);
+    return;
+  }
+
+  setStatus(`HTTP ${res.status}\n${bodyText}`);
 } catch (err: any) {
   setStatus(`Error: ${err?.message || String(err)}`);
 }
@@ -30,10 +36,12 @@ return (
 <h2>UPI Analytics</h2>
 <p>Upload an IDFC PDF to test the API on Railway.</p>
 
-text
-  <form onSubmit={onSubmit}>
+   <form onSubmit={onSubmit}>
     <div style={{ margin: '12px 0' }}>
       <input type="file" name="file" accept="application/pdf" required />
+    </div>
+    <div style={{ margin: '12px 0' }}>
+      <input type="password" name="password" placeholder="PDF password (if any)" />
     </div>
     <div style={{ margin: '12px 0' }}>
       <button type="submit">Upload</button>
@@ -49,5 +57,4 @@ text
     Using API: {API_BASE || '(VITE_API_BASE not set)'}
   </p>
 </div>
-);
-}
+
